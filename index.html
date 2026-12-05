@@ -62,6 +62,7 @@ body::before{content:'';position:fixed;inset:0;
   display:flex;align-items:center;gap:8px}
 .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
 .fg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.fg-card+.fg-card{margin-top:10px}
 .fg-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
 .fg-score{font-family:var(--display);font-size:52px;line-height:1;transition:color .4s}
 .fg-right{text-align:right}
@@ -466,11 +467,22 @@ body::before{content:'';position:fixed;inset:0;
       <div class="fg-top">
         <div class="fg-score" id="fgScore" style="color:var(--muted)">—</div>
         <div class="fg-right">
-          <div class="fg-label">SENTIMENT INDEX</div>
+          <div class="fg-label">ALTERNATIVE.ME</div>
           <div class="fg-mood" id="fgMood" style="color:var(--muted)">Loading…</div>
         </div>
       </div>
       <div class="fg-track"><div class="fg-fill" id="fgFill"></div></div>
+      <div class="fg-ticks"><span>Extreme Fear</span><span>Neutral</span><span>Extreme Greed</span></div>
+    </div>
+    <div class="fg-card">
+      <div class="fg-top">
+        <div class="fg-score" id="fgScoreCmc" style="color:var(--muted)">—</div>
+        <div class="fg-right">
+          <div class="fg-label">COINMARKETCAP</div>
+          <div class="fg-mood" id="fgMoodCmc" style="color:var(--muted)">Loading…</div>
+        </div>
+      </div>
+      <div class="fg-track"><div class="fg-fill" id="fgFillCmc"></div></div>
       <div class="fg-ticks"><span>Extreme Fear</span><span>Neutral</span><span>Extreme Greed</span></div>
     </div>
   </div>
@@ -587,6 +599,7 @@ body::before{content:'';position:fixed;inset:0;
     <span class="badge">CHART · COINBASE CANDLES</span>
     <span class="badge">HEATMAP · COINBASE WEBSOCKET</span>
     <span class="badge">FNG · ALTERNATIVE.ME</span>
+    <span class="badge">FNG · COINMARKETCAP</span>
     <span class="badge">NEWS · GOOGLE NEWS + RSS2JSON</span>
     <span class="badge">STOCKS · DELAYED DAILY CLOSES</span>
   </div>
@@ -595,7 +608,7 @@ body::before{content:'';position:fixed;inset:0;
     Auto-updates every 60 seconds · News every 10 minutes · No refresh button needed<br>
     Price &amp; Chart via <a href="https://coinbase.com" target="_blank">Coinbase</a> ·
     Stats via <a href="https://coinlore.com" target="_blank">CoinLore</a><br>
-    Sentiment via <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank">Alternative.me</a> ·
+    Sentiment via <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank">Alternative.me</a> + <a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank">CoinMarketCap</a> ·
     News via <a href="https://news.google.com" target="_blank">Google News</a> + <a href="https://rss2json.com" target="_blank">rss2json</a><br>
     BTC: No API key · No proxy · Stocks: delayed daily closes<br><br>
     <span style="color:var(--gold);letter-spacing:2px">BTC LIVE · BUILT BY SBB</span>
@@ -613,11 +626,13 @@ body::before{content:'';position:fixed;inset:0;
 //  Coinbase candles   → chart            (open CORS ✅)
 //  CoinLore           → stats only       (24h%, 7d%, mkt cap, vol)
 //  Alternative.me     → Fear & Greed     (open CORS ✅)
+//  CoinMarketCap      → Fear & Greed #2  (open CORS ✅, keyless)
 //  rss2json           → news             (open CORS ✅)
 //  Halving            → local math       (no API)
 // ─────────────────────────────────────────────────────────
 const COINBASE_URL  = 'https://api.coinbase.com/v2/prices/BTC-USD/spot';
 const FNG_URL       = 'https://api.alternative.me/fng/?limit=1';
+const CMC_FNG_URL   = 'https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest';
 const REFRESH_MS    = 60_000;
 const STATS_TTL     = 5 * 60 * 1000;
 
@@ -638,7 +653,7 @@ const setVal   = (id,v) => { const e=$(id); e.textContent=v; e.classList.remove(
 const sleep    = ms => new Promise(r => setTimeout(r, ms));
 
 // ─── STALE STORE ──────────────────────────────────────────
-const stale = { price: null, fg: null, stats: null, ath: null };
+const stale = { price: null, fg: null, fgCmc: null, stats: null, ath: null };
 
 // ─── FETCH ────────────────────────────────────────────────
 async function getCoinbasePrice() {
@@ -703,6 +718,18 @@ async function getFG() {
     const r = await fetch(FNG_URL);
     if (!r.ok) return null;
     return (await r.json()).data[0];
+  } catch { return null; }
+}
+
+// CoinMarketCap Fear & Greed (keyless public API, no key/signup).
+// Normalised to the same {value, value_classification} shape as Alternative.me.
+async function getCmcFG() {
+  try {
+    const r = await fetch(CMC_FNG_URL);
+    if (!r.ok) return null;
+    const d = (await r.json()).data;
+    if (!d || d.value === undefined) return null;
+    return { value: String(d.value), value_classification: d.value_classification || '' };
   } catch { return null; }
 }
 
@@ -897,15 +924,15 @@ async function switchTab(btn) {
 }
 
 // ─── RENDER FEAR & GREED ──────────────────────────────────
-function renderFG(fg) {
-  if (!fg) { $('fgMood').textContent = 'Unavailable'; return; }
+function renderFG(fg, suffix='') {
+  if (!fg) { $('fgMood'+suffix).textContent = 'Unavailable'; return; }
   const val = parseInt(fg.value);
   const col = fgCol(val);
-  $('fgScore').textContent = val;
-  $('fgScore').style.color = col;
-  $('fgMood').textContent  = fg.value_classification.toUpperCase();
-  $('fgMood').style.color  = col;
-  $('fgFill').style.width  = val + '%';
+  $('fgScore'+suffix).textContent = val;
+  $('fgScore'+suffix).style.color = col;
+  $('fgMood'+suffix).textContent  = fg.value_classification.toUpperCase();
+  $('fgMood'+suffix).style.color  = col;
+  $('fgFill'+suffix).style.width  = val + '%';
 }
 
 // ─── BUY SIGNAL ───────────────────────────────────────────
@@ -1066,18 +1093,22 @@ async function refreshAll() {
     $('priceChart').style.display = 'none';
   }
 
-  // 4. Fear & Greed + live ATH — independent
+  // 4. Fear & Greed (both sources) + live ATH — independent
   try {
-    const fg = await getFG();
+    const [fg, cmc] = await Promise.all([getFG(), getCmcFG()]);
     if (fg) stale.fg = fg;
+    if (cmc) stale.fgCmc = cmc;
     const ath = await getLiveATH();
     if (ath) stale.ath = ath;
     renderFG(fg || stale.fg);
+    renderFG(cmc || stale.fgCmc, 'Cmc');
     renderSignal(fg || stale.fg);
   } catch(e) {
     console.error('FG error:', e);
     if (stale.fg) { renderFG(stale.fg); renderSignal(stale.fg); }
     else $('fgMood').textContent = 'Unavailable';
+    if (stale.fgCmc) renderFG(stale.fgCmc, 'Cmc');
+    else $('fgMoodCmc').textContent = 'Unavailable';
   }
 
 }
@@ -1552,8 +1583,8 @@ const STOCK_ORDER = ['MSTR','COIN','MARA','RIOT'];
 const STOCK_FALLBACK = {
   MSTR:{name:'Strategy',role:'Bitcoin treasury',btcHeld:848517,btcAsOf:'2026-10-25',btcFoot:'',note:'Largest corporate BTC holder. Watch: BTC per share and premium to BTC value.',price:130.51,prevClose:141.62,changePct:-7.84,daily:[]},
   COIN:{name:'Coinbase Global',role:'Crypto exchange',btcHeld:17954,btcAsOf:'2026-09-30',btcFoot:'Investment holdings only. Plus 117 BTC held for operations = 18,071 BTC total.',note:'Exchange proxy, not a pure treasury play. BTC is small next to its whole business.',price:143.54,prevClose:160.59,changePct:-10.62,daily:[]},
-  MARA:{name:'MARA Holdings',role:'Bitcoin miner',btcHeld:35577,btcAsOf:'2026-06-30',btcFoot:'Last reported balance — Q3 report (through Sep 30) was not yet out in late Oct. At Jun 30: 26,307 unrestricted, 4,742 on loan, 4,528 pledged.',note:'Miner + treasury. Moves with BTC and with mining economics.',price:6.77,prevClose:7.165,changePct:-5.51,daily:[]},
-  RIOT:{name:'Riot Platforms',role:'Bitcoin miner',btcHeld:11380,btcAsOf:'2026-06-30',btcFoot:'Last reported balance (Jun 30). No newer filing confirmed here as of Nov 1. At Jun 30, 5,821 BTC was pledged as collateral; that pledge was released Sep 21.',note:'Miner + treasury. Moves with BTC and with mining economics.',price:12.81,prevClose:13.74,changePct:-6.77,daily:[]},
+  MARA:{name:'MARA Holdings',role:'Bitcoin miner',btcHeld:34012,btcAsOf:'2026-09-30',btcFoot:'Q3 2026 (through Sep 30): 34,012 BTC held, ~$2.8B at the Sep 30 price of $83,556 — 14,752 unrestricted, 1,408 loaned, 17,852 pledged. After quarter-end it sold 13,597 BTC (~$1.1B) and repaid its $750M bitcoin-collateralized loans in full, releasing 17,477 pledged BTC.',note:'Miner + treasury. Moves with BTC and with mining economics.',price:6.77,prevClose:7.165,changePct:-5.51,daily:[]},
+  RIOT:{name:'Riot Platforms',role:'Bitcoin miner',btcHeld:2418,btcAsOf:'2026-09-30',btcFoot:'Q3 2026 (through Sep 30): 2,418 BTC held, ~$202M at the Sep 30 price of $83,554. The $200M Coinbase credit facility was repaid in full and terminated, releasing all pledged bitcoin.',note:'Miner + treasury. Moves with BTC and with mining economics.',price:12.81,prevClose:13.74,changePct:-6.77,daily:[]},
 };
 let stockData = null; // {asOf, tickers:{sym:{...daily:[[date,close]]}}}
 let compareMode = false;
