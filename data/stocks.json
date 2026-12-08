@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-07",
   "source": "Yahoo Finance daily closes (scheduled updater; original snapshot Finnhub 2026-10-30)",
   "note": "Delayed daily closes. Market closed weekends. Holdings are filing dates, not live.",
   "tickers": {
@@ -1145,11 +1145,15 @@
         [
           "2026-12-04",
           64.4
+        ],
+        [
+          "2026-12-07",
+          65.07
         ]
       ],
-      "price": 64.63,
-      "prevClose": 70.96,
-      "changePct": -8.9205,
+      "price": 65.14,
+      "prevClose": 64.4,
+      "changePct": 1.1491,
       "ohlc": [
         [
           "2025-10-20",
@@ -3138,6 +3142,13 @@
           70.86,
           63.53,
           64.4
+        ],
+        [
+          "2026-12-07",
+          63.82,
+          66.08,
+          62.32,
+          65.07
         ]
       ],
       "btcFoot": ""
@@ -4284,11 +4295,15 @@
         [
           "2026-12-04",
           91.32
+        ],
+        [
+          "2026-12-07",
+          98.55
         ]
       ],
-      "price": 97.21,
-      "prevClose": 97.38,
-      "changePct": -0.1746,
+      "price": 97.86,
+      "prevClose": 91.32,
+      "changePct": 7.1616,
       "ohlc": [
         [
           "2025-10-20",
@@ -6277,6 +6292,13 @@
           98.08,
           90.68,
           91.32
+        ],
+        [
+          "2026-12-07",
+          90.48,
+          99.35,
+          90.32,
+          98.55
         ]
       ],
       "btcFoot": "Investment holdings only. Plus 117 BTC held for operations = 18,071 BTC total."
@@ -7423,11 +7445,15 @@
         [
           "2026-12-04",
           5.07
+        ],
+        [
+          "2026-12-07",
+          4.75
         ]
       ],
-      "price": 4.79,
-      "prevClose": 5.82,
-      "changePct": -17.6976,
+      "price": 4.68,
+      "prevClose": 5.07,
+      "changePct": -7.6923,
       "ohlc": [
         [
           "2025-10-20",
@@ -9416,6 +9442,13 @@
           5.7,
           5.07,
           5.07
+        ],
+        [
+          "2026-12-07",
+          5.01,
+          5.01,
+          4.54,
+          4.75
         ]
       ],
       "btcFoot": "Q3 2026 (through Sep 30): 34,012 BTC held, ~$2.8B at the Sep 30 price of $83,556 \u2014 14,752 unrestricted, 1,408 loaned, 17,852 pledged. After quarter-end it sold 13,597 BTC (~$1.1B) and repaid its $750M bitcoin-collateralized loans in full, releasing 17,477 pledged BTC."
@@ -10562,11 +10595,15 @@
         [
           "2026-12-04",
           18.63
+        ],
+        [
+          "2026-12-07",
+          17.54
         ]
       ],
-      "price": 17.99,
-      "prevClose": 20.41,
-      "changePct": -11.8569,
+      "price": 17.18,
+      "prevClose": 18.63,
+      "changePct": -7.7831,
       "ohlc": [
         [
           "2025-10-20",
@@ -12555,11 +12592,18 @@
           19.94,
           18.38,
           18.63
+        ],
+        [
+          "2026-12-07",
+          17.96,
+          18.38,
+          17.38,
+          17.54
         ]
       ],
       "btcFoot": "Q3 2026 (through Sep 30): 2,418 BTC held, ~$202M at the Sep 30 price of $83,554. The $200M Coinbase credit facility was repaid in full and terminated, releasing all pledged bitcoin."
     }
   },
-  "liveUpdatedAt": "2026-12-07T11:14:02-0500",
+  "liveUpdatedAt": "2026-12-08T09:33:08-0500",
   "liveSource": "Alpaca snapshots (IEX)"
 }
