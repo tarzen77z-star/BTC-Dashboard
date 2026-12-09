@@ -1151,9 +1151,9 @@
           65.07
         ]
       ],
-      "price": 68.2,
+      "price": 70.32,
       "prevClose": 65.07,
-      "changePct": 4.8102,
+      "changePct": 8.0682,
       "ohlc": [
         [
           "2025-10-20",
@@ -4301,9 +4301,9 @@
           98.55
         ]
       ],
-      "price": 105.08,
+      "price": 108.63,
       "prevClose": 98.55,
-      "changePct": 6.6261,
+      "changePct": 10.2283,
       "ohlc": [
         [
           "2025-10-20",
@@ -7451,9 +7451,9 @@
           4.75
         ]
       ],
-      "price": 5.19,
+      "price": 5.44,
       "prevClose": 4.75,
-      "changePct": 9.2632,
+      "changePct": 14.5263,
       "ohlc": [
         [
           "2025-10-20",
@@ -10601,9 +10601,9 @@
           17.54
         ]
       ],
-      "price": 17.86,
+      "price": 17.78,
       "prevClose": 17.54,
-      "changePct": 1.8244,
+      "changePct": 1.3683,
       "ohlc": [
         [
           "2025-10-20",
@@ -12604,6 +12604,6 @@
       "btcFoot": "Q3 2026 (through Sep 30): 2,418 BTC held, ~$202M at the Sep 30 price of $83,554. The $200M Coinbase credit facility was repaid in full and terminated, releasing all pledged bitcoin."
     }
   },
-  "liveUpdatedAt": "2026-12-09T09:31:25-0500",
+  "liveUpdatedAt": "2026-12-09T11:07:14-0500",
   "liveSource": "Alpaca snapshots (IEX)"
 }
