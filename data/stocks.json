@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-14",
   "source": "Yahoo Finance daily closes (scheduled updater; original snapshot Finnhub 2026-10-30)",
   "note": "Delayed daily closes. Market closed weekends. Holdings are filing dates, not live.",
   "tickers": {
@@ -1161,11 +1161,19 @@
         [
           "2026-12-10",
           64.33
+        ],
+        [
+          "2026-12-11",
+          60.16
+        ],
+        [
+          "2026-12-14",
+          59.05
         ]
       ],
-      "price": 60.81,
-      "prevClose": 64.33,
-      "changePct": -5.4718,
+      "price": 57.31,
+      "prevClose": 59.05,
+      "changePct": -2.9467,
       "ohlc": [
         [
           "2025-10-20",
@@ -3182,6 +3190,20 @@
           69.13,
           63.5,
           64.33
+        ],
+        [
+          "2026-12-11",
+          63.88,
+          64.0,
+          60.13,
+          60.16
+        ],
+        [
+          "2026-12-14",
+          60.69,
+          62.62,
+          59.0,
+          59.05
         ]
       ],
       "btcFoot": ""
@@ -4344,11 +4366,19 @@
         [
           "2026-12-10",
           100.59
+        ],
+        [
+          "2026-12-11",
+          97.53
+        ],
+        [
+          "2026-12-14",
+          94.69
         ]
       ],
-      "price": 98.13,
-      "prevClose": 100.59,
-      "changePct": -2.4456,
+      "price": 90.69,
+      "prevClose": 94.69,
+      "changePct": -4.2243,
       "ohlc": [
         [
           "2025-10-20",
@@ -6365,6 +6395,20 @@
           106.96,
           98.9,
           100.59
+        ],
+        [
+          "2026-12-11",
+          99.38,
+          100.44,
+          97.05,
+          97.53
+        ],
+        [
+          "2026-12-14",
+          97.57,
+          99.6,
+          94.64,
+          94.69
         ]
       ],
       "btcFoot": "Investment holdings only. Plus 117 BTC held for operations = 18,071 BTC total."
@@ -7527,11 +7571,19 @@
         [
           "2026-12-10",
           5.08
+        ],
+        [
+          "2026-12-11",
+          4.64
+        ],
+        [
+          "2026-12-14",
+          4.38
         ]
       ],
-      "price": 4.74,
-      "prevClose": 5.08,
-      "changePct": -6.6929,
+      "price": 4.31,
+      "prevClose": 4.38,
+      "changePct": -1.5982,
       "ohlc": [
         [
           "2025-10-20",
@@ -9548,6 +9600,20 @@
           5.6,
           5.07,
           5.08
+        ],
+        [
+          "2026-12-11",
+          5.13,
+          5.14,
+          4.59,
+          4.64
+        ],
+        [
+          "2026-12-14",
+          4.52,
+          4.76,
+          4.23,
+          4.38
         ]
       ],
       "btcFoot": "Q3 2026 (through Sep 30): 34,012 BTC held, ~$2.8B at the Sep 30 price of $83,556 \u2014 14,752 unrestricted, 1,408 loaned, 17,852 pledged. After quarter-end it sold 13,597 BTC (~$1.1B) and repaid its $750M bitcoin-collateralized loans in full, releasing 17,477 pledged BTC."
@@ -10710,11 +10776,19 @@
         [
           "2026-12-10",
           17.81
+        ],
+        [
+          "2026-12-11",
+          16.47
+        ],
+        [
+          "2026-12-14",
+          16.17
         ]
       ],
-      "price": 17.16,
-      "prevClose": 17.81,
-      "changePct": -3.6496,
+      "price": 16.26,
+      "prevClose": 16.17,
+      "changePct": 0.5566,
       "ohlc": [
         [
           "2025-10-20",
@@ -12731,11 +12805,25 @@
           18.86,
           17.5,
           17.81
+        ],
+        [
+          "2026-12-11",
+          18.29,
+          18.29,
+          16.39,
+          16.47
+        ],
+        [
+          "2026-12-14",
+          16.36,
+          17.06,
+          15.73,
+          16.17
         ]
       ],
       "btcFoot": "Q3 2026 (through Sep 30): 2,418 BTC held, ~$202M at the Sep 30 price of $83,554. The $200M Coinbase credit facility was repaid in full and terminated, releasing all pledged bitcoin."
     }
   },
-  "liveUpdatedAt": "2026-12-11T14:43:52-0500",
+  "liveUpdatedAt": "2026-12-15T10:46:51-0500",
   "liveSource": "Alpaca snapshots (IEX)"
 }
